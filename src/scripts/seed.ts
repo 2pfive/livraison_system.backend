@@ -15,17 +15,28 @@ import { poiService } from '../modules/pois/poi.service'
 import { POI_CATEGORIES, type Poi, type PoiCategory } from '../modules/pois/poi.types'
 import poiFixture from '../data/brazzaville-pois.json'
 
-/** Quartiers de Brazzaville — coordonnées approximatives mais géographiquement cohérentes. */
+/**
+ * Quartiers de Brazzaville, relevés sur les nœuds `place` d'OpenStreetMap
+ * (7 × place=suburb, 1 × place=city) — et non estimés.
+ */
 const QUARTIERS = {
-  centreVille: { latitude: -4.2661, longitude: 15.2832 },
-  potoPoto: { latitude: -4.2597, longitude: 15.2812 },
-  bacongo: { latitude: -4.2874, longitude: 15.2494 },
-  makelekele: { latitude: -4.3041, longitude: 15.228 },
-  moungali: { latitude: -4.2569, longitude: 15.2698 },
-  ouenze: { latitude: -4.2478, longitude: 15.2896 },
-  talangai: { latitude: -4.2244, longitude: 15.3103 },
-  mfilou: { latitude: -4.2725, longitude: 15.2101 },
+  centreVille: { latitude: -4.2694, longitude: 15.2712 },
+  potoPoto: { latitude: -4.2711, longitude: 15.2788 },
+  bacongo: { latitude: -4.2932, longitude: 15.2579 },
+  makelekele: { latitude: -4.2924, longitude: 15.2351 },
+  moungali: { latitude: -4.2536, longitude: 15.2593 },
+  ouenze: { latitude: -4.2437, longitude: 15.2841 },
+  talangai: { latitude: -4.2214, longitude: 15.2943 },
+  mfilou: { latitude: -4.2186, longitude: 15.2145 },
 } as const
+
+/**
+ * Décale chaque destination dans son quartier (±400 m environ).
+ * Sans ça, deux livraisons vers Talangaï tombent au pixel près l'une sur l'autre.
+ * Déterministe : un seed rejoué donne exactement la même carte.
+ */
+const jitter = (index: number, salt: number): number =>
+  (((index * 73 + salt * 149) % 17) - 8) * 0.00045
 
 const minutesAgo = (n: number): Date => new Date(Date.now() - n * 60_000)
 
@@ -161,7 +172,11 @@ async function seed(): Promise<void> {
       clientId: clientId(row.client),
       driverId: row.driver === undefined ? undefined : driverId(row.driver),
       pickupLocation: pickup,
-      deliveryLocation: { ...row.to, address: `${row.address}, Brazzaville` },
+      deliveryLocation: {
+        latitude: row.to.latitude + jitter(documents.length, 1),
+        longitude: row.to.longitude + jitter(documents.length, 2),
+        address: `${row.address}, Brazzaville`,
+      },
       status: row.status,
       acceptedAt: reached(['ACCEPTED', 'IN_PROGRESS', 'DELIVERED']) ? at(3) : undefined,
       startedAt: reached(['IN_PROGRESS', 'DELIVERED']) ? at(6) : undefined,

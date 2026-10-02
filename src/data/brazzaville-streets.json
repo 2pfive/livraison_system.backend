@@ -1,0 +1,86 @@
+[
+ {
+  "street": "Rue Béhangle",
+  "quartier": "Poto-Poto",
+  "latitude": -4.27168,
+  "longitude": 15.278376
+ },
+ {
+  "street": "Rue de Reims",
+  "quartier": "Poto-Poto",
+  "latitude": -4.272054,
+  "longitude": 15.280893
+ },
+ {
+  "street": "Rue Joly",
+  "quartier": "Bacongo",
+  "latitude": -4.293857,
+  "longitude": 15.258328
+ },
+ {
+  "street": "Avenue des Trois Francs",
+  "quartier": "Bacongo",
+  "latitude": -4.294653,
+  "longitude": 15.258487
+ },
+ {
+  "street": "Avenue de la Gendarmerie",
+  "quartier": "Makélékélé",
+  "latitude": -4.292281,
+  "longitude": 15.235659
+ },
+ {
+  "street": "Rue Voula",
+  "quartier": "Makélékélé",
+  "latitude": -4.291622,
+  "longitude": 15.233402
+ },
+ {
+  "street": "Boulevard Denis Sassou-Nguesso",
+  "quartier": "Moungali",
+  "latitude": -4.254186,
+  "longitude": 15.260298
+ },
+ {
+  "street": "Rue Noumbi",
+  "quartier": "Moungali",
+  "latitude": -4.255625,
+  "longitude": 15.260665
+ },
+ {
+  "street": "Rue Mossaka",
+  "quartier": "Ouenzé",
+  "latitude": -4.243698,
+  "longitude": 15.283769
+ },
+ {
+  "street": "Rue Makoko",
+  "quartier": "Ouenzé",
+  "latitude": -4.243204,
+  "longitude": 15.283004
+ },
+ {
+  "street": "Deuxième Sortie Nord",
+  "quartier": "Talangaï",
+  "latitude": -4.220461,
+  "longitude": 15.293961
+ },
+ {
+  "street": "Avenue des Trois Martyrs",
+  "quartier": "Talangaï",
+  "latitude": -4.222881,
+  "longitude": 15.294658
+ },
+ {
+  "street": "Rue Ekouémbé",
+  "quartier": "Mfilou",
+  "latitude": -4.200939,
+  "longitude": 15.231234
+ },
+ {
+  "street": "Avenue Mayama",
+  "quartier": "Mfilou",
+  "latitude": -4.241038,
+  "longitude": 15.234383
+ }
+]
